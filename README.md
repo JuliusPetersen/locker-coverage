@@ -17,7 +17,7 @@ The first version treated the DHL deal as a threat to Amazon's lockers. Reading 
 
 The bigger change came from the data. I expected the best new sites to look like the existing ones. They don't. 685 of Amazon's 1,513 mapped lockers stand at fuel stations, while 1,473 of the best 2,000 new sites are supermarkets and only 224 are fuel stations. Fuel stations may be a deliberate choice for pickup by car. For walking distance, supermarkets and drugstores do more per locker.
 
-A data check also changed the counts. Seven myflexbox stations were tagged with the Amazon brand in OpenStreetMap. They now count as myflexbox, and a test covers it.
+A data check also changed the counts. Three myflexbox stations were tagged with the Amazon brand in OpenStreetMap. They now count as myflexbox, and a test covers it.
 
 ## Decisions and trade-offs
 
