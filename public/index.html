@@ -198,6 +198,16 @@ details[open] summary { margin-bottom: 0.6rem; }
   <li>Watch three signals in the myflexbox relationship each month: how many myflexbox stations Amazon's locker finder lists, whether new myflexbox sites accept Amazon from day one, and whether DHL starts delivering to myflexbox itself, which would compete for the same compartments.</li>
 </ol>
 
+<h3>How a pilot could test the host finding</h3>
+<p>Hypothesis: in the same city, a new locker at a supermarket or drugstore gets more pickups per week than a new locker at a fuel station, because more people live within walking distance.</p>
+<ul>
+  <li>Pilot: 20 new lockers in one city, 10 at the top-ranked supermarket or drugstore sites and 10 at the top-ranked fuel stations, opened in the same month.</li>
+  <li>Primary metric: pickups per locker per week after eight weeks.</li>
+  <li>Guardrails: share of parcels redirected because the locker was full, and pickup time after delivery.</li>
+  <li>Success: the supermarket and drugstore group gets at least 20% more pickups per locker with no higher redirect rate. Below that, fuel stations stay a fine default and the ranking needs demand data before it guides site deals.</li>
+</ul>
+<p>The 20% threshold is my assumption. The team would set it from what a locker costs and what a home delivery saved costs, which I don't know.</p>
+
 <h2>Take the data</h2>
 <p>The workbook has all 401 districts, the chain ranking, the ranked list of 3,000 sites and a scenario sheet. Change the number of lockers or the chain in the yellow cells and the totals update through SUMIFS and INDEX/MATCH.</p>
 <p><a class="dl" href="downloads/amazon-24-7-pickup-reach-germany.xlsx" download>Download the Excel workbook</a><a class="dl" href="https://github.com/JuliusPetersen/locker-coverage">Source on GitHub</a></p>
