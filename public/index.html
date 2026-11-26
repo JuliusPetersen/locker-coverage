@@ -127,7 +127,7 @@ details[open] summary { margin-bottom: 0.6rem; }
   By <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon. Independent work, not affiliated with or endorsed by Amazon or DHL.</p>
 </header>
 
-<p class="lead">In July 2026 Amazon started delivering to all of myflexbox's roughly 2,000 open lockers in Germany, which more than doubled the 24/7 pickup points it could offer. On 1 October DHL Group bought myflexbox. I wanted to know how far Amazon's own lockers reach without it, and where new ones would help most.</p>
+<p class="lead">In July 2026 Amazon started rolling out delivery to all of myflexbox's roughly 2,000 open lockers in Germany, which more than doubles the 24/7 pickup points it can offer. On 1 October DHL Group bought myflexbox. I wanted to know how far Amazon's own lockers reach without it, and where new ones would help most.</p>
 
 <div class="maps wide" role="group" aria-label="Two maps of Germany">
   <figure>
@@ -138,14 +138,14 @@ details[open] summary { margin-bottom: 0.6rem; }
   <figure>
     <img src="img/reach-dhl_group.png" width="641" height="859" alt="Map of Germany. Pink dots where residents live within 500 metres of a DHL Group machine. Dense in every city and many small towns.">
     <p class="big dh">28.9%</p>
-    <figcaption><span class="swatch dh" aria-hidden="true"></span>live within 500 m of one of the 12,268 DHL Group machines mapped so far (a lower bound)</figcaption>
+    <figcaption><span class="swatch dh" aria-hidden="true"></span>live within 500 m of one of the 12,268 DHL Group machines mapped so far, a lower bound</figcaption>
   </figure>
 </div>
-<p class="mapnote wide">Grey shows where people live. Straight-line distance from each 100 m census cell, 1 km pixels. DHL Group means Packstation, Poststation, DeinFach and myflexbox. OpenStreetMap holds about two thirds of DHL's roughly 19,000 machines, so the real gap is larger.</p>
+<p class="mapnote wide">Grey shows where people live. Distances are straight-line from each 100 m census cell, drawn as 1 km pixels. DHL Group means Packstation, Poststation, DeinFach and myflexbox. OpenStreetMap holds about two thirds of DHL's roughly 19,000 machines, so the real gap is larger.</p>
 
-<h2>What changed, and how exposed Amazon is</h2>
-<p>Amazon runs about 1,500 lockers of its own in Germany. OpenStreetMap lists 1,513, close to the 1,486 an independent locker directory publishes. Add myflexbox's roughly 2,000 German stations and about 57% of the 24/7 lockers an Amazon customer can choose now belong to DHL Group, which also carries more than 40% of German parcels.</p>
-<p>That is not a crisis. DHL and myflexbox both say the open model stays, and myflexbox still accepts Amazon, GLS, DPD, UPS and FedEx. But DHL plans about 25,000 open myflexbox machines in Germany by 2030, decides where they go and on what terms, and counts them as part of its own network. Amazon's growth in 24/7 pickup would run through a competitor's machines unless it adds its own or uses another open network. The GLS and DPD network inboxx plans up to 6,000 lockers by the end of 2027.</p>
+<h2>DHL Group now owns about 57% of the 24/7 lockers Amazon customers can use</h2>
+<p>Amazon runs about 1,500 lockers of its own in Germany. OpenStreetMap lists 1,513, close to the 1,486 an independent locker directory publishes. With myflexbox's roughly 2,000 German stations, about 57% of the 24/7 lockers an Amazon customer can choose now belong to DHL Group, which also carries more than 40% of German parcels.</p>
+<p>DHL and myflexbox both say the open model stays. The machines still accept Amazon, GLS, DPD, UPS and FedEx. But DHL now decides where new machines go and on what terms. It plans about 25,000 open myflexbox machines in Germany by 2030 and counts them as part of its own network. Amazon's growth in 24/7 pickup would run through a competitor's machines unless it adds its own or uses another open network. The GLS and DPD network inboxx plans up to 6,000 lockers by the end of 2027.</p>
 
 <div class="kpis" aria-label="Key figures">
   <div><b>14.3%</b><span>within 1 km of an Amazon-owned locker</span></div>
@@ -154,23 +154,23 @@ details[open] summary { margin-bottom: 0.6rem; }
   <div><b>96</b><span>of 401 districts have no Amazon-owned locker mapped, home to 11.2 million people</span></div>
 </div>
 
-<h2>Where new lockers would add the most people</h2>
+<h2>2,000 new lockers, mostly at supermarkets, would lift Amazon's reach to 20.6%</h2>
 <p>I took every supermarket, drugstore, DIY store, fuel station and railway station in OpenStreetMap, 65,872 sites without an Amazon locker, and ranked them. Each step picks the site that brings the most people within 500 m who aren't already covered. This is the classic maximal covering problem, solved greedily.</p>
 
 <div class="chart" id="curve" aria-describedby="curve-cap"></div>
 <figcaption class="under" id="curve-cap">Share of residents within 500 m of an Amazon-owned locker, by number of new lockers placed in rank order. The dashed line is DHL Group's mapped reach today. Hover or tap the line for values.</figcaption>
 
-<p>The first 500 sites would add 4.9 million people. With 2,000 new lockers, about the size of myflexbox's German network, Amazon's own reach would rise from 5.2% to 20.6%. That is still below DHL Group today, which shows how far ahead DHL's network is in walking distance.</p>
-<p>The more useful finding is where those sites are. Of the best 2,000, 1,473 are supermarkets and 199 are drugstores. Only 224 are fuel stations. Today it is the other way round. 685 of Amazon's 1,513 lockers stand at fuel stations, 348 of them at Shell. A fuel station is easy to reach by car, so this may be a deliberate choice for drive-by pickup. If the goal is the 24/7 pickup in the neighbourhood that Amazon named when it announced myflexbox, supermarkets and drugstores do more per locker.</p>
+<p>The first 500 sites would add 4.9 million people. With 2,000 new lockers, about the size of myflexbox's German network, Amazon's own reach would rise from 5.2% to 20.6%. That is still below the 28.9% DHL Group reaches today.</p>
+<p>Of the best 2,000 sites, 1,473 are supermarkets and 199 are drugstores. Only 224 are fuel stations. Today it is the other way round. 685 of Amazon's 1,513 lockers stand at fuel stations, 348 of them at Shell. A fuel station is easy to reach by car, so the fuel-station focus may be a deliberate choice for drive-by pickup. If the goal is the 24/7 pickup in the neighbourhood that Amazon named when it announced myflexbox, supermarkets and drugstores reach more residents per locker.</p>
 
-<h2>Which host partners add the most reach per locker</h2>
-<p>A program manager doesn't place lockers on a map. They sign host partners. So I ran the same ranking inside each chain: if Amazon put lockers at a chain's best 200 stores, how many people would come within 500 m?</p>
+<h2>Rewe, Edeka, dm, Penny and Rossmann add the most people per locker</h2>
+<p>Lockers go where a host partner agrees to take one. So I ran the same ranking inside each chain: if Amazon put lockers at a chain's best 200 stores, how many people would come within 500 m?</p>
 <div class="chart" id="chains" aria-describedby="chains-cap"></div>
 <details class="sans"><summary>Show the chain numbers as a table</summary><div class="scroll"><table id="chain-table"><thead><tr><th>Chain</th><th class="n">Candidate sites</th><th class="n">New people per locker, best 200</th><th class="n">Already host a DHL Group machine</th></tr></thead><tbody></tbody></table></div></details>
 <figcaption class="under" id="chains-cap">New residents within 500 m per locker, averaged over each chain's best 200 sites. The number at the end of each bar is the share of the chain's stores that already host a DHL Group machine within 50 m.</figcaption>
-<p>Rewe, Edeka, dm, Penny and Rossmann lead with about 9,000 to 10,000 new people per locker. The second number matters for the partner talk. 40% of Lidl stores and 44% of Aldi Süd stores already have a DHL Group machine at the door, against 8% at dm, 6% at Rossmann and 2% at Norma. Space is limited and some hosts may have exclusive deals. I can't see contracts, so that is a hypothesis. It still suggests where a first conversation is likely to be easier. The two drugstore chains combine high reach with almost no DHL machines on site.</p>
+<p>Rewe, Edeka, dm, Penny and Rossmann lead with about 9,000 to 10,000 new people per locker. The share of stores that already host a DHL machine matters for the partner talk. 40% of Lidl stores and 44% of Aldi Süd stores already have a DHL Group machine at the door, against 8% at dm, 6% at Rossmann and 2% at Norma. A store that already hosts a DHL machine may have no space left or an exclusive deal. I can't see contracts, so this is a hypothesis. The share still suggests where a first conversation is likely to be easier. dm and Rossmann combine high reach with almost no DHL machines on site.</p>
 
-<h2>Look up a district</h2>
+<h2>Amazon trails DHL by 45 to 52 points in Hamburg and Munich</h2>
 <p>Hamburg and Munich are two of the three locations of this internship. In Hamburg 9.4% of residents are within 500 m of an Amazon-owned locker against 60.9% for DHL Group. In Munich it is 7.8% against 52.6%. Berlin, where the myflexbox rollout started, is the strongest Amazon city at 29.7%.</p>
 <div class="controls">
   <label for="q">District</label>
@@ -206,16 +206,16 @@ details[open] summary { margin-bottom: 0.6rem; }
   <li>Guardrails: share of parcels redirected because the locker was full, and pickup time after delivery.</li>
   <li>Success: the supermarket and drugstore group gets at least 20% more pickups per locker with no higher redirect rate. Below that, fuel stations stay a fine default and the ranking needs demand data before it guides site deals.</li>
 </ul>
-<p>The 20% threshold is my assumption. The team would set it from what a locker costs and what a home delivery saved costs, which I don't know.</p>
+<p>The 20% threshold is my assumption. The team would set it from what a locker costs and how much a locker pickup saves against a home delivery, which I don't know.</p>
 
-<h2>Take the data</h2>
+<h2>Download the workbook with all 401 districts</h2>
 <p>The workbook has all 401 districts, the chain ranking, the ranked list of 3,000 sites and a scenario sheet. Change the number of lockers or the chain in the yellow cells and the totals update through SUMIFS and INDEX/MATCH.</p>
 <p><a class="dl" href="downloads/amazon-24-7-pickup-reach-germany.xlsx" download>Download the Excel workbook</a><a class="dl" href="https://github.com/JuliusPetersen/locker-coverage">Source on GitHub</a></p>
 
 <h2>Method, limits and what I haven't validated</h2>
 <details>
   <summary>How it is calculated</summary>
-  <p>Residents come from the Zensus 2022 grid, 82.6 million people in 3.09 million inhabited 100 m cells. A cell counts as covered when its centre is within 500 m, straight line, of a machine. Lockers and host sites come from an OpenStreetMap export of 26 November 2026, classified by brand and operator tags. A host within 50 m of a machine counts as already hosting it. Districts are the 401 units in the BKG VG250 data of 1 January 2026. The site ranking is a lazy greedy maximal covering search, which is guaranteed to reach at least 63% of the best possible coverage and in practice gets much closer.</p>
+  <p>Residents come from the Zensus 2022 grid, 82.6 million people in 3.09 million inhabited 100 m cells. A cell counts as covered when its centre is within 500 m, straight line, of a machine. Lockers and host sites come from an OpenStreetMap export of 26 November 2026, classified by brand and operator tags. A host within 50 m of a machine counts as already hosting it. Districts are the 401 units in the BKG VG250 data of 1 January 2026. The site ranking is a lazy greedy maximal covering search, which is guaranteed to reach at least 63% of the best possible coverage.</p>
 </details>
 <details>
   <summary>Limits</summary>
@@ -236,8 +236,8 @@ details[open] summary { margin-bottom: 0.6rem; }
   </ul>
 </details>
 <details>
-  <summary>What exists already and why this is different</summary>
-  <p>Consumer locker finders such as Amazon's own finder, LockerMap and AutomatenWegweiser show where lockers are for one address. Research papers and open-source libraries such as spopt solve covering-location problems in general. Trade press covered the DHL deal. In 18 searches across these sources on 26 November 2026 I found no public analysis that measures Amazon's own walking reach against DHL's for every district or ranks host chains by reach. Amazon surely has richer internal data. The point here is a fast, open baseline anyone can rerun.</p>
+  <summary>No public analysis I found compares Amazon's and DHL's reach</summary>
+  <p>Consumer locker finders such as Amazon's own finder, LockerMap and AutomatenWegweiser show where lockers are for one address. Research papers and open-source libraries such as spopt solve covering-location problems in general. Trade press covered the DHL deal. In 17 searches on this question on 26 November 2026 I found no public analysis that measures Amazon's own walking reach against DHL's for every district or ranks host chains by reach. Amazon will have richer internal data. This page is a fast, open baseline anyone can rerun.</p>
 </details>
 <details>
   <summary>Sources</summary>
@@ -255,7 +255,7 @@ details[open] summary { margin-bottom: 0.6rem; }
 </details>
 
 <footer>
-  <p>I study Impact Entrepreneurship and Innovation at Nova SBE in Lisbon and work in the CEO Office at 1KOMMA5° in Hamburg, where I build the dashboards and forecasts operations teams use to set targets. I built this analysis with Claude Code. The questions, the checks and the conclusions are mine.</p>
+  <p>I study Impact Entrepreneurship and Innovation at Nova SBE in Lisbon and work in the CEO Office at 1KOMMA5° in Hamburg, where I build the dashboards and forecasts operations teams use to set targets. I built this analysis with Claude Code. The questions, the checks and the conclusions are mine. If you work on out-of-home delivery or intern hiring at Amazon, I'd like to talk. <a href="https://www.linkedin.com/in/julius-petersen-is">Message me on LinkedIn</a>.</p>
   <p>Independent work on public data. Not affiliated with, commissioned by or endorsed by Amazon, DHL Group or myflexbox. Brand names are used only to describe networks.</p>
 </footer>
 </main>
