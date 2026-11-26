@@ -18,6 +18,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 from pyproj import Transformer
+from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from networks import CATEGORY_LABEL, OWNER, host_category, host_chain, locker_network  # noqa: E402
@@ -130,7 +131,6 @@ def main():
     hosts["has_amazon"] = covered_mask(host_xy, groups["amazon"][["x", "y"]].values, HOST_SNAP)
     hosts["has_dhl_group"] = covered_mask(host_xy, groups["dhl_group"][["x", "y"]].values, HOST_SNAP)
     # where Amazon's own lockers stand today: nearest candidate host within 50 m
-    from scipy.spatial import cKDTree
     amz_xy = groups["amazon"][["x", "y"]].values
     d_h, i_h = cKDTree(host_xy).query(amz_xy, k=1)
     amz_host = np.where(d_h <= HOST_SNAP, hosts.category.map(CATEGORY_LABEL).values[i_h], "No mapped host")
@@ -154,7 +154,6 @@ def main():
     picked["rank"] = np.arange(1, len(picked) + 1)
     picked["people_added"] = gains.round().astype(int)
     # district of each pick, from the cell it sits in
-    from scipy.spatial import cKDTree
     _, near_cell = cKDTree(cell_xy).query(picked[["x", "y"]].values, k=1)
     picked["ags"] = grid.ags.values[near_cell]
 
@@ -213,7 +212,7 @@ def main():
     nat = {f"{key}_{r}": pct(pop[cov[(key, r)]].sum(), total) for key in groups for r in RADII}
     counts_osm = lockers.net.value_counts().to_dict()
     summary = {
-        "as_of": "2026-11-26", "osm_timestamp": osm_ts, "people": int(total), "cells": int(len(grid)),
+        "as_of": "2026-11-26", "osm_timestamp": osm_ts, "people": int(total), "amazon_people_500": int(pop[base].sum()), "cells": int(len(grid)),
         "radius_m": R, "coverage": nat, "osm_locker_counts": counts_osm,
         "amazon_lockers_osm": int(len(groups["amazon"])),
         "dhl_group_machines_osm": int(len(groups["dhl_group"])),

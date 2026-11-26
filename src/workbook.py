@@ -91,7 +91,7 @@ def write_workbook(path, summary, districts, chains, picked):
     header = ["Rank", "Chain", "Category", "Name in OSM", "Latitude", "Longitude", "AGS", "District",
               "Already hosts a DHL Group machine", "Residents added", "Cumulative residents added",
               "Amazon reach 500 m after this site %"]
-    base_people = summary["curve"][0]["pct"] / 100 * summary["people"]
+    base_people = summary["amazon_people_500"]
     rows = []
     for i, (_, p) in enumerate(picked.iterrows(), 2):
         rows.append([int(p["rank"]), p.chain, p.category, p["name"], round(p.lat, 5), round(p.lon, 5), p.ags,
@@ -109,7 +109,7 @@ def write_workbook(path, summary, districts, chains, picked):
         ("Residents added", "=SUMIFS(TopSites[Residents added],TopSites[Rank],\"<=\"&B1)", False),
         ("Amazon reach 500 m today %", summary["curve"][0]["pct"], False),
         ("Amazon reach 500 m after these lockers %",
-         f"=ROUND(B3+100*B2/{summary['people']},1)", False),
+         f"=ROUND(100*({summary['amazon_people_500']}+B2)/{summary['people']},1)", False),
         ("DHL Group reach 500 m today (lower bound) %", summary["coverage"]["dhl_group_500"], False),
         ("", None, False),
         ("Only one chain: name (see Chains sheet)", chains[0]["chain"] if chains else "", True),

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Walking distance to a 24/7 locker</title>
+<meta name="description" content="How many people in Germany live within walking distance of an Amazon-owned 24/7 locker compared with DHL Group machines, and which host partners would add the most reach. Independent analysis on public data, 26 November 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%232a78d6' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%232a78d6'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fbfbfa;
+  --ink: #1d2329;
+  --ink-2: #4b545d;
+  --ink-3: #6b747c;
+  --rule: #dfe2e4;
+  --field: #f0f2f3;
+  --amazon: #2a78d6;
+  --dhl: #c2477a;
+  --focus: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #17191b;
+    --ink: #eceeef;
+    --ink-2: #b9c0c6;
+    --ink-3: #959da4;
+    --rule: #33383d;
+    --field: #22262a;
+    --amazon: #3987e5;
+    --dhl: #d55181;
+    --focus: #6aa8f0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17191b; --ink: #eceeef; --ink-2: #b9c0c6; --ink-3: #959da4; --rule: #33383d;
+  --field: #22262a; --amazon: #3987e5; --dhl: #d55181; --focus: #6aa8f0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.125rem/1.62 "Newsreader", Georgia, serif;
+  font-optical-sizing: auto;
+}
+.sans, figcaption, table, .meta, .controls, .note, footer, .kpis, nav {
+  font-family: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
+.wide { max-width: 64rem; margin-left: auto; margin-right: auto; }
+h1 { font-weight: 500; font-size: clamp(2rem, 5.2vw, 3.05rem); line-height: 1.08; letter-spacing: -0.012em; margin: 0 0 1rem; }
+h2 { font-weight: 600; font-size: 1.45rem; line-height: 1.25; margin: 3.2rem 0 0.6rem; }
+h3 { font-family: "Public Sans", Arial, sans-serif; font-weight: 600; font-size: 1rem; margin: 2rem 0 0.4rem; }
+p { margin: 0 0 1rem; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.meta { font-size: 0.875rem; color: var(--ink-3); line-height: 1.5; margin-bottom: 2.2rem; }
+.lead { font-size: 1.3rem; line-height: 1.5; }
+.am { color: var(--amazon); } .dh { color: var(--dhl); }
+.swatch { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; margin-right: 0.35em; vertical-align: 0.02em; }
+.swatch.am { background: var(--amazon); } .swatch.dh { background: var(--dhl); }
+
+/* the two maps are the one bold element on the page */
+.maps { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem auto 0.6rem; }
+.maps figure { margin: 0; }
+.maps img { width: 100%; height: auto; display: block; }
+.maps .big { font-family: "Newsreader", serif; font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 500; line-height: 1; margin: 0.5rem 0 0.2rem; }
+.maps figcaption { font-size: 0.9rem; color: var(--ink-2); line-height: 1.4; }
+.mapnote { font-size: 0.8rem; color: var(--ink-3); font-family: "Public Sans", Arial, sans-serif; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.2rem 1.5rem; margin: 1.2rem 0 1.6rem; font-size: 0.92rem; }
+.kpis div { padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+.kpis b { display: block; font-family: "Newsreader", serif; font-size: 1.6rem; font-weight: 500; }
+.kpis span { color: var(--ink-2); }
+
+.chart { margin: 1.2rem 0 0.4rem; position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: "Public Sans", Arial, sans-serif; font-size: 12px; fill: var(--ink-2); }
+.chart .axis line, .chart .grid line { stroke: var(--rule); }
+.tip { position: absolute; pointer-events: none; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.6rem; font: 0.82rem/1.4 "Public Sans", Arial, sans-serif; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.08); white-space: nowrap; opacity: 0; transition: opacity 0.12s; }
+.tip.on { opacity: 1; }
+figcaption.under { font-size: 0.85rem; color: var(--ink-3); margin-bottom: 1.5rem; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.35; }
+th, td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--field); }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.8rem 0; font-size: 0.9rem; }
+.controls input { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); min-width: 14rem; }
+.controls button { font: inherit; padding: 0.4rem 0.7rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); color: var(--ink); cursor: pointer; }
+.controls button[aria-pressed="true"] { border-color: var(--ink-2); font-weight: 600; }
+.note { font-size: 0.9rem; color: var(--ink-2); border-left: 3px solid var(--rule); padding: 0.2rem 0 0.2rem 0.9rem; margin: 1rem 0 1.4rem; }
+ul, ol { padding-left: 1.2rem; margin: 0 0 1rem; }
+li { margin-bottom: 0.4rem; }
+.dl { display: inline-block; font-family: "Public Sans", Arial, sans-serif; font-size: 0.95rem; font-weight: 600; padding: 0.6rem 0.9rem; border: 1.5px solid var(--ink); border-radius: 6px; text-decoration: none; margin: 0.3rem 0.6rem 0.3rem 0; }
+.dl:hover { background: var(--field); }
+footer { font-size: 0.82rem; color: var(--ink-3); border-top: 1px solid var(--rule); margin-top: 3.5rem; padding-top: 1.2rem; line-height: 1.55; }
+details { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-family: "Public Sans", Arial, sans-serif; font-weight: 600; font-size: 0.98rem; }
+details[open] summary { margin-bottom: 0.6rem; }
+@media (max-width: 640px) {
+  main { padding-top: 2rem; }
+  body { font-size: 1.06rem; }
+  .lead { font-size: 1.15rem; }
+  .maps { gap: 0.8rem; }
+  .maps figcaption { font-size: 0.8rem; }
+  .hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Who in Germany can walk to a 24/7 parcel locker, and who owns it</h1>
+  <p class="meta">An outside-in memo on Amazon's own locker network after DHL Group bought myflexbox. Public data as of 26 November 2026.<br>
+  By <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon. Independent work, not affiliated with or endorsed by Amazon or DHL.</p>
+</header>
+
+<p class="lead">In July 2026 Amazon started delivering to all of myflexbox's roughly 2,000 open lockers in Germany, which more than doubled the 24/7 pickup points it could offer. On 1 October DHL Group bought myflexbox. I wanted to know how far Amazon's own lockers reach without it, and where new ones would help most.</p>
+
+<div class="maps wide" role="group" aria-label="Two maps of Germany">
+  <figure>
+    <img src="img/reach-amazon.png" width="641" height="859" alt="Map of Germany. Blue dots where residents live within 500 metres of an Amazon-owned locker. Clusters in Berlin, the Ruhr area and a few other cities, most of the country grey.">
+    <p class="big am">5.2%</p>
+    <figcaption><span class="swatch am" aria-hidden="true"></span>of residents live within 500 m of one of about 1,500 Amazon-owned lockers</figcaption>
+  </figure>
+  <figure>
+    <img src="img/reach-dhl_group.png" width="641" height="859" alt="Map of Germany. Pink dots where residents live within 500 metres of a DHL Group machine. Dense in every city and many small towns.">
+    <p class="big dh">28.9%</p>
+    <figcaption><span class="swatch dh" aria-hidden="true"></span>live within 500 m of one of the 12,268 DHL Group machines mapped so far (a lower bound)</figcaption>
+  </figure>
+</div>
+<p class="mapnote wide">Grey shows where people live. Straight-line distance from each 100 m census cell, 1 km pixels. DHL Group means Packstation, Poststation, DeinFach and myflexbox. OpenStreetMap holds about two thirds of DHL's roughly 19,000 machines, so the real gap is larger.</p>
+
+<h2>What changed, and how exposed Amazon is</h2>
+<p>Amazon runs about 1,500 lockers of its own in Germany. OpenStreetMap lists 1,513, close to the 1,486 an independent locker directory publishes. Add myflexbox's roughly 2,000 German stations and about 57% of the 24/7 lockers an Amazon customer can choose now belong to DHL Group, which also carries more than 40% of German parcels.</p>
+<p>That is not a crisis. DHL and myflexbox both say the open model stays, and myflexbox still accepts Amazon, GLS, DPD, UPS and FedEx. But DHL plans about 25,000 open myflexbox machines in Germany by 2030, decides where they go and on what terms, and counts them as part of its own network. Amazon's growth in 24/7 pickup would run through a competitor's machines unless it adds its own or uses another open network. The GLS and DPD network inboxx plans up to 6,000 lockers by the end of 2027.</p>
+
+<div class="kpis" aria-label="Key figures">
+  <div><b>14.3%</b><span>within 1 km of an Amazon-owned locker</span></div>
+  <div><b>54.3%</b><span>within 1 km of a DHL Group machine</span></div>
+  <div><b>45%</b><span>of Amazon's own lockers stand at fuel stations</span></div>
+  <div><b>96</b><span>of 401 districts have no Amazon-owned locker mapped, home to 11.2 million people</span></div>
+</div>
+
+<h2>Where new lockers would add the most people</h2>
+<p>I took every supermarket, drugstore, DIY store, fuel station and railway station in OpenStreetMap, 65,872 sites without an Amazon locker, and ranked them. Each step picks the site that brings the most people within 500 m who aren't already covered. This is the classic maximal covering problem, solved greedily.</p>
+
+<div class="chart" id="curve" aria-describedby="curve-cap"></div>
+<figcaption class="under" id="curve-cap">Share of residents within 500 m of an Amazon-owned locker, by number of new lockers placed in rank order. The dashed line is DHL Group's mapped reach today. Hover or tap the line for values.</figcaption>
+
+<p>The first 500 sites would add 4.9 million people. With 2,000 new lockers, about the size of myflexbox's German network, Amazon's own reach would rise from 5.2% to 20.6%. That is still below DHL Group today, which shows how far ahead DHL's network is in walking distance.</p>
+<p>The more useful finding is where those sites are. Of the best 2,000, 1,473 are supermarkets and 199 are drugstores. Only 224 are fuel stations. Today it is the other way round. 685 of Amazon's 1,513 lockers stand at fuel stations, 348 of them at Shell. A fuel station is easy to reach by car, so this may be a deliberate choice for drive-by pickup. If the goal is the 24/7 pickup in the neighbourhood that Amazon named when it announced myflexbox, supermarkets and drugstores do more per locker.</p>
+
+<h2>Which host partners add the most reach per locker</h2>
+<p>A program manager doesn't place lockers on a map. They sign host partners. So I ran the same ranking inside each chain: if Amazon put lockers at a chain's best 200 stores, how many people would come within 500 m?</p>
+<div class="chart" id="chains" aria-describedby="chains-cap"></div>
+<details class="sans"><summary>Show the chain numbers as a table</summary><div class="scroll"><table id="chain-table"><thead><tr><th>Chain</th><th class="n">Candidate sites</th><th class="n">New people per locker, best 200</th><th class="n">Already host a DHL Group machine</th></tr></thead><tbody></tbody></table></div></details>
+<figcaption class="under" id="chains-cap">New residents within 500 m per locker, averaged over each chain's best 200 sites. The number at the end of each bar is the share of the chain's stores that already host a DHL Group machine within 50 m.</figcaption>
+<p>Rewe, Edeka, dm, Penny and Rossmann lead with about 9,000 to 10,000 new people per locker. The second number matters for the partner talk. 40% of Lidl stores and 44% of Aldi Süd stores already have a DHL Group machine at the door, against 8% at dm, 6% at Rossmann and 2% at Norma. Space is limited and some hosts may have exclusive deals. I can't see contracts, so that is a hypothesis. It still suggests where a first conversation is likely to be easier. The two drugstore chains combine high reach with almost no DHL machines on site.</p>
+
+<h2>Look up a district</h2>
+<p>Hamburg and Munich are two of the three locations of this internship. In Hamburg 9.4% of residents are within 500 m of an Amazon-owned locker against 60.9% for DHL Group. In Munich it is 7.8% against 52.6%. Berlin, where the myflexbox rollout started, is the strongest Amazon city at 29.7%.</p>
+<div class="controls">
+  <label for="q">District</label>
+  <input id="q" type="search" placeholder="Type a name, e.g. Köln" autocomplete="off">
+  <span role="group" aria-label="Sort by">
+    <button type="button" data-sort="pop" aria-pressed="true">Most residents</button>
+    <button type="button" data-sort="gap_500" aria-pressed="false">Largest gap</button>
+    <button type="button" data-sort="new_people_top2000" aria-pressed="false">Most to gain</button>
+  </span>
+</div>
+<div class="scroll">
+<table id="districts">
+  <thead><tr><th>District</th><th class="n">Residents</th><th class="n">Amazon lockers</th><th class="n"><span class="swatch am" aria-hidden="true"></span>Amazon 500 m</th><th class="n"><span class="swatch dh" aria-hidden="true"></span>DHL Group 500 m</th><th class="n hide-sm">New sites in top 2,000</th><th class="n hide-sm">People they add</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<p class="note" id="count"></p>
+
+<h2>What I would do with this as an intern</h2>
+<ol>
+  <li>Check the outside-in numbers against Amazon's own locker list and pickup data in one or two cities. If OpenStreetMap misses lockers, the ranking moves.</li>
+  <li>Replace population with demand. The same model runs on order density per postcode, which Amazon has and I don't. People are a stand-in for customers.</li>
+  <li>Add walking routes. Straight-line 500 m is longer on foot, and rivers, railways and main roads cut neighbourhoods apart.</li>
+  <li>Turn the chain ranking into a short list for site acquisition, with the DHL-hosting share and existing Amazon presence per chain.</li>
+  <li>Watch three signals in the myflexbox relationship each month: how many myflexbox stations Amazon's locker finder lists, whether new myflexbox sites accept Amazon from day one, and whether DHL starts delivering to myflexbox itself, which would compete for the same compartments.</li>
+</ol>
+
+<h2>Take the data</h2>
+<p>The workbook has all 401 districts, the chain ranking, the ranked list of 3,000 sites and a scenario sheet. Change the number of lockers or the chain in the yellow cells and the totals update through SUMIFS and INDEX/MATCH.</p>
+<p><a class="dl" href="downloads/amazon-24-7-pickup-reach-germany.xlsx" download>Download the Excel workbook</a><a class="dl" href="https://github.com/JuliusPetersen/locker-coverage">Source on GitHub</a></p>
+
+<h2>Method, limits and what I haven't validated</h2>
+<details>
+  <summary>How it is calculated</summary>
+  <p>Residents come from the Zensus 2022 grid, 82.6 million people in 3.09 million inhabited 100 m cells. A cell counts as covered when its centre is within 500 m, straight line, of a machine. Lockers and host sites come from an OpenStreetMap export of 26 November 2026, classified by brand and operator tags. A host within 50 m of a machine counts as already hosting it. Districts are the 401 units in the BKG VG250 data of 1 January 2026. The site ranking is a lazy greedy maximal covering search, which is guaranteed to reach at least 63% of the best possible coverage and in practice gets much closer.</p>
+</details>
+<details>
+  <summary>Limits</summary>
+  <ul>
+    <li>OpenStreetMap is close to complete for Amazon lockers but holds only about two thirds of DHL machines and about 378 of roughly 2,000 myflexbox stations. The myflexbox share above uses published counts, not the map. I didn't use myflexbox's own map data because I found no terms that allow reuse.</li>
+    <li>Amazon also runs tens of thousands of staffed Counter pickup points. They have opening hours. This memo is only about 24/7 lockers.</li>
+    <li>No data on locker capacity, utilisation, cost or contracts. Geography is the easy part of a placement decision.</li>
+    <li>Residents are not customers. Areas with many online shoppers per person would rank higher with real demand data.</li>
+  </ul>
+</details>
+<details>
+  <summary>Not validated yet</summary>
+  <ul>
+    <li>Whether fuel stations were chosen on purpose for drive-by pickup. That would change the recommendation for rural areas.</li>
+    <li>Whether supermarket and drugstore chains would host Amazon lockers, and whether some have exclusive deals with DHL.</li>
+    <li>How many myflexbox stations are live for Amazon today. The rollout went region by region from July.</li>
+    <li>I haven't shown this to anyone in Amazon's out-of-home team yet. Their view of what matters is the next step.</li>
+  </ul>
+</details>
+<details>
+  <summary>What exists already and why this is different</summary>
+  <p>Consumer locker finders such as Amazon's own finder, LockerMap and AutomatenWegweiser show where lockers are for one address. Research papers and open-source libraries such as spopt solve covering-location problems in general. Trade press covered the DHL deal. In 18 searches across these sources on 26 November 2026 I found no public analysis that measures Amazon's own walking reach against DHL's for every district or ranks host chains by reach. Amazon surely has richer internal data. The point here is a fast, open baseline anyone can rerun.</p>
+</details>
+<details>
+  <summary>Sources</summary>
+  <ul>
+    <li>myflexbox and Amazon, press release, 1 July 2026: <a href="https://www.myflexbox.com/de-at/allgemein/amazon-myflexbox/">myflexbox.com</a></li>
+    <li>DHL Group, DeinFach and myflexbox merge, 1 October 2026: <a href="https://group.dhl.com/de/presse/pressemitteilungen/2026/deinfach-und-myflexbox-schliessen-sich-zusammen.html">group.dhl.com</a></li>
+    <li>DVZ on the acquisition, network sizes and carriers, 1 October 2026: <a href="https://www.dvz.de/unternehmen/kep/detail/news/deutsche-post-uebernimmt-myflexbox-und-buendelt-paketstationsnetze.html">dvz.de</a></li>
+    <li>Paketda on the Amazon rollout and on DeinFach, July and October 2026: <a href="https://www.paketda.de/news-myflexbox-amazon.html">rollout</a>, <a href="https://www.paketda.de/news-deinfach-myflexbox.html">acquisition</a></li>
+    <li>CBCA on DHL's 50,000 target, inboxx and Packstation counts, 5 October 2026: <a href="https://www.cross-border-association.com/dhl-raises-germany-parcel-locker-target-to-50000-by-2030/">cross-border-association.com</a></li>
+    <li>IPC on inboxx, 17 March 2026: <a href="https://www.ipc.be/api/sitecore/pdf/ExportToPdf?id=%7B4224756B-3453-465E-90D4-CA9D814B6774%7D">ipc.be</a></li>
+    <li>Market shares as cited from the Bundesnetzagentur: <a href="https://quivo.co/paketdienste-in-deutschland-umfassender-leitfaden/">quivo.co</a></li>
+    <li>Amazon Locker count, 1,486: <a href="https://www.automatenwegweiser.de/automaten/amazon-paketstation-app">automatenwegweiser.de</a></li>
+    <li>Population: Zensus 2022, Destatis, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. Districts: © <a href="https://www.bkg.bund.de">BKG</a> 2026, dl-de/by-2-0. Lockers and sites: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</li>
+  </ul>
+</details>
+
+<footer>
+  <p>I study Impact Entrepreneurship and Innovation at Nova SBE in Lisbon and work in the CEO Office at 1KOMMA5° in Hamburg, where I build the dashboards and forecasts operations teams use to set targets. I built this analysis with Claude Code. The questions, the checks and the conclusions are mine.</p>
+  <p>Independent work on public data. Not affiliated with, commissioned by or endorsed by Amazon, DHL Group or myflexbox. Brand names are used only to describe networks.</p>
+</footer>
+</main>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var tip = document.getElementById("tip");
+  var fmt = new Intl.NumberFormat("en-GB");
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function showTip(host, html, x, y) {
+    var r = host.getBoundingClientRect();
+    tip.innerHTML = html;
+    tip.classList.add("on");
+    var left = window.scrollX + r.left + x + 12, top = window.scrollY + r.top + y - 40;
+    var w = tip.offsetWidth;
+    if (left + w > window.scrollX + document.documentElement.clientWidth - 8) left -= w + 24;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hideTip() { tip.classList.remove("on"); }
+
+  function curveChart(s) {
+    var host = document.getElementById("curve");
+    var W = 680, H = 300, m = { l: 44, r: 92, t: 14, b: 40 };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Line chart: Amazon-owned reach rises from 5.2% with no new lockers to 25.1% with 3,000. DHL Group reach is 28.9%." }, host);
+    var pts = s.curve, xMax = 3000, yMax = 35;
+    var X = function (v) { return m.l + v / xMax * (W - m.l - m.r); };
+    var Y = function (v) { return H - m.b - v / yMax * (H - m.t - m.b); };
+    var g = el("g", { "class": "grid" }, svg);
+    [0, 10, 20, 30].forEach(function (v) {
+      el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
+      el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, svg).textContent = v + "%";
+    });
+    [0, 500, 1000, 1500, 2000, 2500, 3000].forEach(function (v) {
+      el("text", { x: X(v), y: H - m.b + 18, "text-anchor": "middle" }, svg).textContent = fmt.format(v);
+    });
+    el("text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle" }, svg).textContent = "New Amazon lockers, best sites first";
+    var dhl = s.coverage.dhl_group_500;
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(dhl), y2: Y(dhl), stroke: "var(--dhl)", "stroke-width": 2, "stroke-dasharray": "6 5" }, svg);
+    el("text", { x: W - m.r + 6, y: Y(dhl) + 4 }, svg).textContent = "DHL Group " + dhl + "%";
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + X(p.sites) + " " + Y(p.pct); }).join(" ");
+    el("path", { d: d, fill: "none", stroke: "var(--amazon)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    var last = pts[pts.length - 1];
+    el("text", { x: X(last.sites) + 6, y: Y(last.pct) + 4 }, svg).textContent = "Amazon " + last.pct + "%";
+    var mk2000 = pts.filter(function (p) { return p.sites === 2000; })[0];
+    if (mk2000) {
+      el("circle", { cx: X(2000), cy: Y(mk2000.pct), r: 4.5, fill: "var(--amazon)", stroke: "var(--paper)", "stroke-width": 2 }, svg);
+      el("text", { x: X(2000), y: Y(mk2000.pct) - 12, "text-anchor": "middle" }, svg).textContent = "2,000 ≈ myflexbox DE";
+    }
+    var cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--ink-3)", "stroke-width": 1, opacity: 0 }, svg);
+    var dot = el("circle", { r: 5, fill: "var(--amazon)", stroke: "var(--paper)", "stroke-width": 2, opacity: 0 }, svg);
+    var hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+    function move(ev) {
+      var r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
+      var best = pts[0];
+      pts.forEach(function (p) { if (Math.abs(X(p.sites) - sx) < Math.abs(X(best.sites) - sx)) best = p; });
+      cross.setAttribute("x1", X(best.sites)); cross.setAttribute("x2", X(best.sites)); cross.setAttribute("opacity", 1);
+      dot.setAttribute("cx", X(best.sites)); dot.setAttribute("cy", Y(best.pct)); dot.setAttribute("opacity", 1);
+      var add = best.people_added ? "<br>+" + fmt.format(best.people_added) + " people" : "<br>today";
+      showTip(host, "<b>" + fmt.format(best.sites) + " new lockers</b><br>Amazon reach " + best.pct + "%" + add,
+        X(best.sites) / W * r.width, Y(best.pct) / H * r.height);
+    }
+    hit.addEventListener("pointermove", move);
+    hit.addEventListener("pointerdown", move);
+    hit.addEventListener("pointerleave", function () { hideTip(); cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
+  }
+
+  function chainChart(chains) {
+    var host = document.getElementById("chains");
+    var rows = chains.slice(0, 12);
+    var W = 680, rowH = 28, m = { l: 168, r: 60, t: 6, b: 26 }, H = m.t + m.b + rows.length * rowH;
+    var max = 11000;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Bar chart of new residents per locker for the twelve best host chains, Rewe highest at about 10,200." }, host);
+    var X = function (v) { return m.l + v / max * (W - m.l - m.r); };
+    [0, 5000, 10000].forEach(function (v) {
+      el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: "var(--rule)" }, svg);
+      el("text", { x: X(v), y: H - 6, "text-anchor": "middle" }, svg).textContent = fmt.format(v);
+    });
+    rows.forEach(function (c, i) {
+      var y = m.t + i * rowH;
+      el("text", { x: m.l - 10, y: y + rowH / 2 + 4, "text-anchor": "end" }, svg).textContent = c.chain;
+      var w = X(c.people_per_site_best_200) - m.l;
+      var bar = el("path", { d: "M" + m.l + " " + (y + 6) + " h" + (w - 4) + " a4 4 0 0 1 4 4 v" + (rowH - 20) + " a4 4 0 0 1 -4 4 h" + (-(w - 4)) + " z", fill: "var(--amazon)" }, svg);
+      el("text", { x: m.l + w + 6, y: y + rowH / 2 + 4 }, svg).textContent = Math.round(c.share_hosting_dhl_group) + "%";
+      var hit = el("rect", { x: 0, y: y, width: W, height: rowH, fill: "transparent" }, svg);
+      function on(ev) {
+        var r = svg.getBoundingClientRect();
+        bar.setAttribute("opacity", 0.8);
+        showTip(host, "<b>" + c.chain + "</b> (" + c.category.toLowerCase() + ")<br>" + fmt.format(c.people_per_site_best_200) +
+          " new people per locker<br>" + fmt.format(c.sites) + " candidate sites<br>" + c.share_hosting_dhl_group + "% already host a DHL Group machine",
+          (m.l + w) / W * r.width, (y + rowH / 2) / H * r.height);
+      }
+      hit.addEventListener("pointermove", on);
+      hit.addEventListener("pointerdown", on);
+      hit.addEventListener("pointerleave", function () { bar.setAttribute("opacity", 1); hideTip(); });
+    });
+  }
+
+  function chainTable(chains) {
+    document.querySelector("#chain-table tbody").innerHTML = chains.map(function (c) {
+      return "<tr><td>" + c.chain + "</td><td class=\"n\">" + fmt.format(c.sites) + "</td><td class=\"n\">" +
+        fmt.format(c.people_per_site_best_200) + "</td><td class=\"n\">" + c.share_hosting_dhl_group + "%</td></tr>";
+    }).join("");
+  }
+
+  function districtTable(rows) {
+    var body = document.querySelector("#districts tbody"), q = document.getElementById("q");
+    var count = document.getElementById("count"), sortKey = "pop";
+    function norm(t) { return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+    function render() {
+      var term = norm(q.value.trim());
+      var list = rows.filter(function (r) { return !term || norm(r.name).indexOf(term) >= 0; });
+      list.sort(function (a, b) { return b[sortKey] - a[sortKey]; });
+      var shown = term ? list.slice(0, 60) : list.slice(0, 15);
+      body.innerHTML = shown.map(function (r) {
+        return "<tr><td>" + r.name + " <span class=\"meta\">" + r.type + "</span></td><td class=\"n\">" + fmt.format(r.pop) +
+          "</td><td class=\"n\">" + r.amazon_lockers + "</td><td class=\"n\">" + r.amazon_500.toFixed(1) + "%</td><td class=\"n\">" +
+          r.dhl_500.toFixed(1) + "%</td><td class=\"n hide-sm\">" + r.new_sites_top2000 + "</td><td class=\"n hide-sm\">" + fmt.format(r.new_people_top2000) + "</td></tr>";
+      }).join("");
+      count.textContent = list.length === 0 ? "No district matches “" + q.value + "”. Try the German name, for example München or Köln."
+        : "Showing " + shown.length + " of " + list.length + (term ? " matching districts." : " districts. Type a name to find any of the 401.");
+    }
+    q.addEventListener("input", render);
+    document.querySelectorAll("[data-sort]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        sortKey = b.getAttribute("data-sort");
+        document.querySelectorAll("[data-sort]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        render();
+      });
+    });
+    render();
+  }
+
+  function fail(id) {
+    var n = document.getElementById(id);
+    if (n) n.innerHTML = "<p class=\"note\">The chart data didn't load. Reload the page, or download the Excel workbook below for the same numbers.</p>";
+  }
+  Promise.all(["data/summary.json", "data/chains.json", "data/districts.json"].map(function (u) {
+    return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); });
+  })).then(function (d) {
+    curveChart(d[0]); chainChart(d[1]); chainTable(d[1]); districtTable(d[2]);
+  }).catch(function () { fail("curve"); fail("chains"); document.getElementById("count").textContent = "The district table didn't load. Reload the page or use the Excel workbook."; });
+})();
+</script>
+</body>
+</html>

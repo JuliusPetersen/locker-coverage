@@ -2,6 +2,7 @@
  "as_of": "2026-11-26",
  "osm_timestamp": "2026-11-26T01:03:00Z",
  "people": 82570995,
+ "amazon_people_500": 4296729,
  "cells": 3088037,
  "radius_m": 500,
  "coverage": {
