@@ -1,0 +1,175 @@
+{
+ "as_of": "2026-11-26",
+ "osm_timestamp": "2026-11-26T01:03:00Z",
+ "people": 82570995,
+ "cells": 3088037,
+ "radius_m": 500,
+ "coverage": {
+  "amazon_500": 5.2,
+  "amazon_1000": 14.3,
+  "dhl_group_500": 28.9,
+  "dhl_group_1000": 54.3,
+  "dhl_packstation_500": 27.9,
+  "dhl_packstation_1000": 53.7,
+  "myflexbox_deinfach_500": 2.9,
+  "myflexbox_deinfach_1000": 8.0,
+  "gls_dpd_500": 0.3,
+  "gls_dpd_1000": 0.8
+ },
+ "osm_locker_counts": {
+  "dhl": 11525,
+  "amazon": 1513,
+  "myflexbox": 378,
+  "deinfach": 365,
+  "other": 226,
+  "inboxx": 80,
+  "hermes": 24
+ },
+ "amazon_lockers_osm": 1513,
+ "dhl_group_machines_osm": 12268,
+ "candidates": 65872,
+ "curve": [
+  {
+   "sites": 0,
+   "pct": 5.2
+  },
+  {
+   "sites": 100,
+   "pct": 6.9,
+   "people_added": 1405326
+  },
+  {
+   "sites": 250,
+   "pct": 8.8,
+   "people_added": 2943647
+  },
+  {
+   "sites": 500,
+   "pct": 11.2,
+   "people_added": 4925641
+  },
+  {
+   "sites": 750,
+   "pct": 13.2,
+   "people_added": 6564732
+  },
+  {
+   "sites": 1000,
+   "pct": 14.9,
+   "people_added": 8019759
+  },
+  {
+   "sites": 1500,
+   "pct": 18.0,
+   "people_added": 10535047
+  },
+  {
+   "sites": 2000,
+   "pct": 20.6,
+   "people_added": 12709865
+  },
+  {
+   "sites": 2500,
+   "pct": 23.0,
+   "people_added": 14663642
+  },
+  {
+   "sites": 3000,
+   "pct": 25.1,
+   "people_added": 16439862
+  }
+ ],
+ "amazon_hosts": {
+  "Fuel station": 685,
+  "No mapped host": 565,
+  "Supermarket": 236,
+  "Drugstore": 14,
+  "Railway station": 9,
+  "DIY store": 4
+ },
+ "amazon_host_chains": {
+  "No mapped host": 565,
+  "Shell": 348,
+  "Other fuel station": 224,
+  "Other supermarket": 147,
+  "TotalEnergies": 49,
+  "Esso": 40,
+  "Aral": 21,
+  "Netto (Dansk)": 20
+ },
+ "top2000_people_added": 12709865,
+ "top2000_category_mix": {
+  "Supermarket": 1473,
+  "Fuel station": 224,
+  "Drugstore": 199,
+  "Railway station": 80,
+  "DIY store": 24
+ },
+ "top2000_share_hosting_dhl_group": 14.0,
+ "cities": {
+  "Hamburg": {
+   "ags": "02000",
+   "name": "Hamburg",
+   "type": "Kreisfreie Stadt",
+   "pop": 1808766,
+   "amazon_lockers": 36,
+   "dhl_group_machines": 408,
+   "amazon_500": 9.4,
+   "amazon_1000": 30.8,
+   "dhl_500": 60.9,
+   "dhl_1000": 91.7,
+   "gap_500": 51.5,
+   "new_sites_top2000": 110,
+   "new_people_top2000": 747248,
+   "best_chain": "Other supermarket"
+  },
+  "München": {
+   "ags": "09162",
+   "name": "München",
+   "type": "Kreisfreie Stadt",
+   "pop": 1478344,
+   "amazon_lockers": 22,
+   "dhl_group_machines": 219,
+   "amazon_500": 7.8,
+   "amazon_1000": 28.6,
+   "dhl_500": 52.6,
+   "dhl_1000": 92.2,
+   "gap_500": 44.8,
+   "new_sites_top2000": 116,
+   "new_people_top2000": 883668,
+   "best_chain": "Edeka"
+  },
+  "Düsseldorf": {
+   "ags": "05111",
+   "name": "Düsseldorf",
+   "type": "Kreisfreie Stadt",
+   "pop": 612294,
+   "amazon_lockers": 7,
+   "dhl_group_machines": 89,
+   "amazon_500": 4.8,
+   "amazon_1000": 17.5,
+   "dhl_500": 42.9,
+   "dhl_1000": 82.2,
+   "gap_500": 38.1,
+   "new_sites_top2000": 41,
+   "new_people_top2000": 309607,
+   "best_chain": "Other supermarket"
+  },
+  "Berlin": {
+   "ags": "11000",
+   "name": "Berlin",
+   "type": "Kreisfreie Stadt",
+   "pop": 3593357,
+   "amazon_lockers": 206,
+   "dhl_group_machines": 652,
+   "amazon_500": 29.7,
+   "amazon_1000": 62.4,
+   "dhl_500": 67.6,
+   "dhl_1000": 94.1,
+   "gap_500": 37.9,
+   "new_sites_top2000": 173,
+   "new_people_top2000": 1390260,
+   "best_chain": "Other supermarket"
+  }
+ }
+}

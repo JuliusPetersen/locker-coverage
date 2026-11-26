@@ -7,8 +7,9 @@ import re
 # Which network a parcel locker belongs to, from its OSM tags.
 # Order matters: a myflexbox station operated by DHL Group since Oct 2026 is still "myflexbox".
 _NETWORK_RULES = [
-    ("amazon", re.compile(r"amazon")),
+    # myflexbox first: some myflexbox stations are tagged brand=Amazon by mappers
     ("myflexbox", re.compile(r"flexbox")),
+    ("amazon", re.compile(r"amazon")),
     ("deinfach", re.compile(r"dein ?fach")),
     ("dhl", re.compile(r"packstation|poststation|\bdhl\b|deutsche post")),
     ("inboxx", re.compile(r"inboxx|\bdpd\b|\bgls\b")),

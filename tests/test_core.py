@@ -20,6 +20,7 @@ from siting import cells_within, covered_mask, greedy_max_coverage, set_gain  # 
     ({"operator": "Deutsche Post AG"}, "dhl"),
     ({"brand": "myflexbox", "operator": "DHL"}, "myflexbox"),  # bought by DHL, still its own network
     ({"brand": "MYFLEXBOX"}, "myflexbox"),
+    ({"brand": "Amazon Locker", "operator": "MYFLEXBOX Germany GmbH"}, "myflexbox"),
     ({"brand": "Dein Fach"}, "deinfach"),
     ({"brand": "DeinFach"}, "deinfach"),
     ({"brand": "inboxx"}, "inboxx"),
