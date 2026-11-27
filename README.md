@@ -2,7 +2,7 @@
 
 Amazon's own lockers put 5.2% of people in Germany within 500 m. DHL Group machines reach at least 28.9%. Since 1 October 2026 DHL Group also owns myflexbox, the open locker network Amazon joined in July. This repository measures that gap for all 401 districts and ranks the host partners that would close it fastest.
 
-Live page: https://locker-coverage.bot-pulse.workers.dev (not deployed yet)
+Live page: https://locker-coverage.bot-pulse.workers.dev
 
 ## What it does
 
