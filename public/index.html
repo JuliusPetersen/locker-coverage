@@ -195,19 +195,19 @@ details[open] summary { margin-bottom: 0.6rem; }
   <li>Check the outside-in numbers against Amazon's own locker list and pickup data in one or two cities. If OpenStreetMap misses lockers, the ranking moves.</li>
   <li>Replace population with demand. The same model runs on order density per postcode, which Amazon has and I don't. People are a stand-in for customers.</li>
   <li>Add walking routes. Straight-line 500 m is longer on foot, and rivers, railways and main roads cut neighbourhoods apart.</li>
-  <li>Turn the chain ranking into a short list for site acquisition, with the DHL-hosting share and existing Amazon presence per chain.</li>
+  <li>Extend the Hamburg and Munich shortlists to all cities and check them against Amazon's own site pipeline.</li>
   <li>Watch three signals in the myflexbox relationship each month: how many myflexbox stations Amazon's locker finder lists, whether new myflexbox sites accept Amazon from day one, and whether DHL starts delivering to myflexbox itself, which would compete for the same compartments.</li>
 </ol>
 
 <h3>How a pilot could test the host finding</h3>
-<p>Hypothesis: in the same city, a new locker at a supermarket or drugstore gets more pickups per week than a new locker at a fuel station, because more people live within walking distance.</p>
+<p>Hypothesis: in the same city, new lockers at the top-ranked supermarket and drugstore sites are used more than new lockers at fuel stations, because more people live within walking distance of them.</p>
 <ul>
-  <li>Pilot: 20 new lockers in one city, 10 at top-ranked supermarket or drugstore sites and 10 at fuel stations, paired so each pair has a similar number of residents within 500 m, opened in the same month.</li>
+  <li>Pilot: 20 new lockers in one city, 10 at the top-ranked supermarket or drugstore sites and 10 at the top-ranked fuel stations, opened in the same month. Reach is meant to differ between the groups, since that is what the test checks.</li>
   <li>Primary metric: compartment utilisation per locker per week after eight weeks. Pickups alone hit the capacity ceiling.</li>
   <li>Guardrails: share of parcels redirected because the locker was full, and pickup time after delivery.</li>
-  <li>Success: the supermarket and drugstore group gets at least 20% more pickups per locker with no higher redirect rate. Below that, fuel stations stay a fine default and the ranking needs demand data before it guides site deals.</li>
+  <li>Success: the supermarket and drugstore group reaches at least 20% higher compartment utilisation with no higher redirect rate. Below that, fuel stations stay a fine default and the ranking needs demand data before it guides site deals.</li>
 </ul>
-<p>Ten pairs can only show a large difference, so this is a first read before a wider rollout. The 20% threshold is my assumption. The team would set it from what a locker costs and how much a locker pickup saves against a home delivery, which I don't know.</p>
+<p>Ten lockers per group can only show a large difference, so this is a first read before a wider rollout. The 20% threshold is my assumption. The team would set it from what a locker costs and how much a locker pickup saves against a home delivery, which I don't know.</p>
 
 <h2>Download the workbook with all 401 districts</h2>
 <p>The workbook has all 401 districts, the chain ranking, the ranked list of 3,000 sites with addresses, a top-50 shortlist each for Hamburg and Munich, and a scenario sheet. Pick the number of lockers, a chain or a district in the yellow cells and the totals update through SUMIFS and INDEX/MATCH.</p>
