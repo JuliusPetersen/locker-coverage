@@ -66,9 +66,12 @@ def load_hosts():
         cat = host_category(e["tags"])
         if cat is None:
             continue
-        rows.append((e["type"][0] + str(e["id"]), cat, host_chain(e["tags"], cat),
-                     e["tags"].get("name", ""), lat, lon))
-    df = pd.DataFrame(rows, columns=["osm", "category", "chain", "name", "lat", "lon"])
+        t = e["tags"]
+        street = " ".join(v for v in (t.get("addr:street", ""), t.get("addr:housenumber", "")) if v)
+        town = " ".join(v for v in (t.get("addr:postcode", ""), t.get("addr:city", "")) if v)
+        rows.append((e["type"][0] + str(e["id"]), cat, host_chain(t, cat), t.get("name", ""),
+                     ", ".join(v for v in (street, town) if v), t.get("opening_hours", ""), lat, lon))
+    df = pd.DataFrame(rows, columns=["osm", "category", "chain", "name", "address", "opening_hours", "lat", "lon"])
     df["x"], df["y"] = _to3035.transform(df.lon.values, df.lat.values)
     # the same store mapped as node and as building: keep one per chain within 30 m
     df["gx"], df["gy"] = (df.x // 30).astype(int), (df.y // 30).astype(int)
@@ -187,6 +190,19 @@ def main():
             df[f"{key}_{r}"] = pop * cov[(key, r)]
     agg = df.groupby("ags").sum()
     top2000 = picked.head(2000)
+    # per-machine reach: residents within 500 m of each machine (median), to separate count from placement
+    def median_reach(df):
+        cells = cells_within(cell_xy, df[["x", "y"]].values, R)
+        return int(np.median([pop[i].sum() for i in cells]))
+    per_machine = {"amazon": median_reach(groups["amazon"]), "dhl_group": median_reach(groups["dhl_group"])}
+    amz_mfb = pd.concat([groups["amazon"], groups["myflexbox_deinfach"][lockers.loc[groups["myflexbox_deinfach"].index, "net"] == "myflexbox"]])
+    amz_plus_mfb_500 = pct(pop[covered_mask(cell_xy, amz_mfb[["x", "y"]].values, R)].sum(), total)
+    chain_share_top2000 = pct((~top2000.chain.str.startswith("Other")).sum(), len(top2000))
+    shortlists = {}
+    for ags, city in (("02000", "Hamburg"), ("09162", "München")):
+        sub = picked[picked.ags == ags].head(50)
+        shortlists[city] = sub[["rank", "chain", "category", "name", "address", "opening_hours", "has_dhl_group",
+                                "people_added", "lat", "lon"]].copy()
     add = top2000.groupby("ags").agg(new_sites=("rank", "size"), new_people=("people_added", "sum"))
     best_chain = top2000.groupby("ags").chain.agg(lambda s: s.value_counts().index[0])
     lockers_ags = grid.ags.values[cKDTree(cell_xy).query(lockers[["x", "y"]].values, k=1)[1]]
@@ -220,6 +236,9 @@ def main():
         "amazon_hosts": amazon_hosts, "amazon_host_chains": amazon_host_chains,
         "top2000_people_added": int(gains[:2000].sum()), "top2000_category_mix": cat_mix,
         "top2000_share_hosting_dhl_group": pct(top2000.has_dhl_group.sum(), len(top2000)),
+        "top2000_share_in_chains_100plus": chain_share_top2000,
+        "median_people_per_machine": per_machine, "amazon_plus_mapped_myflexbox_500": amz_plus_mfb_500,
+        "shortlist_sizes": {k: int(len(v)) for k, v in shortlists.items()},
         "cities": {name: next(d for d in districts if d["ags"] == ags) for ags, name in CITIES.items()},
     }
     OUT.mkdir(parents=True, exist_ok=True)
@@ -232,7 +251,7 @@ def main():
     log("chains", json.dumps(chains[:12], ensure_ascii=False))
     from workbook import write_workbook
     write_workbook(ROOT / "public" / "downloads" / "amazon-24-7-pickup-reach-germany.xlsx",
-                   summary, districts, chains, picked)
+                   summary, districts, chains, picked, shortlists)
     log("done")
 
 

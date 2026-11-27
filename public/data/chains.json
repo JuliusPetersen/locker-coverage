@@ -8,7 +8,7 @@
   "people_best_200": 2047561,
   "people_per_site_best_200": 10237,
   "share_hosting_dhl_group": 22.9,
-  "in_top_2000": 213
+  "in_top_2000": 217
  },
  {
   "chain": "Edeka",
@@ -19,7 +19,7 @@
   "people_best_200": 1985769,
   "people_per_site_best_200": 9928,
   "share_hosting_dhl_group": 10.0,
-  "in_top_2000": 218
+  "in_top_2000": 224
  },
  {
   "chain": "dm",
@@ -30,7 +30,7 @@
   "people_best_200": 1833541,
   "people_per_site_best_200": 9167,
   "share_hosting_dhl_group": 7.7,
-  "in_top_2000": 65
+  "in_top_2000": 70
  },
  {
   "chain": "Penny",
@@ -41,7 +41,7 @@
   "people_best_200": 1829482,
   "people_per_site_best_200": 9147,
   "share_hosting_dhl_group": 21.9,
-  "in_top_2000": 139
+  "in_top_2000": 140
  },
  {
   "chain": "Rossmann",
@@ -52,7 +52,7 @@
   "people_best_200": 1811238,
   "people_per_site_best_200": 9056,
   "share_hosting_dhl_group": 6.2,
-  "in_top_2000": 90
+  "in_top_2000": 93
  },
  {
   "chain": "Netto Marken-Discount",
@@ -63,7 +63,7 @@
   "people_best_200": 1710953,
   "people_per_site_best_200": 8554,
   "share_hosting_dhl_group": 10.4,
-  "in_top_2000": 154
+  "in_top_2000": 161
  },
  {
   "chain": "Lidl",
@@ -74,7 +74,7 @@
   "people_best_200": 1595858,
   "people_per_site_best_200": 7979,
   "share_hosting_dhl_group": 39.5,
-  "in_top_2000": 71
+  "in_top_2000": 75
  },
  {
   "chain": "Aldi Nord",
@@ -96,7 +96,7 @@
   "people_best_200": 1348316,
   "people_per_site_best_200": 6741,
   "share_hosting_dhl_group": 44.1,
-  "in_top_2000": 28
+  "in_top_2000": 29
  },
  {
   "chain": "Norma",
@@ -118,18 +118,18 @@
   "people_best_200": 1231983,
   "people_per_site_best_200": 6159,
   "share_hosting_dhl_group": 7.4,
-  "in_top_2000": 33
+  "in_top_2000": 34
  },
  {
   "chain": "Deutsche Bahn station",
   "category": "Railway station",
-  "sites": 2736,
-  "people_all_sites": 4440030,
-  "people_per_site_all": 1622,
-  "people_best_200": 1209207,
-  "people_per_site_best_200": 6046,
-  "share_hosting_dhl_group": 6.4,
-  "in_top_2000": 27
+  "sites": 2604,
+  "people_all_sites": 4121286,
+  "people_per_site_all": 1582,
+  "people_best_200": 1124282,
+  "people_per_site_best_200": 5621,
+  "share_hosting_dhl_group": 6.6,
+  "in_top_2000": 25
  },
  {
   "chain": "Shell",
@@ -140,7 +140,7 @@
   "people_best_200": 1058262,
   "people_per_site_best_200": 5291,
   "share_hosting_dhl_group": 4.1,
-  "in_top_2000": 30
+  "in_top_2000": 33
  },
  {
   "chain": "Müller",
@@ -217,7 +217,7 @@
   "people_best_200": 296621,
   "people_per_site_best_200": 2017,
   "share_hosting_dhl_group": 12.2,
-  "in_top_2000": 5
+  "in_top_2000": 7
  },
  {
   "chain": "Bauhaus",

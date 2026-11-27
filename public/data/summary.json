@@ -28,7 +28,7 @@
  },
  "amazon_lockers_osm": 1513,
  "dhl_group_machines_osm": 12268,
- "candidates": 65872,
+ "candidates": 65121,
  "curve": [
   {
    "sites": 0,
@@ -37,76 +37,86 @@
   {
    "sites": 100,
    "pct": 6.9,
-   "people_added": 1405326
+   "people_added": 1401653
   },
   {
    "sites": 250,
    "pct": 8.8,
-   "people_added": 2943647
+   "people_added": 2937106
   },
   {
    "sites": 500,
    "pct": 11.2,
-   "people_added": 4925641
+   "people_added": 4918690
   },
   {
    "sites": 750,
-   "pct": 13.2,
-   "people_added": 6564732
+   "pct": 13.1,
+   "people_added": 6557839
   },
   {
    "sites": 1000,
    "pct": 14.9,
-   "people_added": 8019759
+   "people_added": 8012328
   },
   {
    "sites": 1500,
    "pct": 18.0,
-   "people_added": 10535047
+   "people_added": 10526800
   },
   {
    "sites": 2000,
    "pct": 20.6,
-   "people_added": 12709865
+   "people_added": 12698124
   },
   {
    "sites": 2500,
-   "pct": 23.0,
-   "people_added": 14663642
+   "pct": 22.9,
+   "people_added": 14647139
   },
   {
    "sites": 3000,
    "pct": 25.1,
-   "people_added": 16439862
+   "people_added": 16419340
   }
  ],
  "amazon_hosts": {
   "Fuel station": 685,
-  "No mapped host": 565,
-  "Supermarket": 236,
+  "No mapped host": 566,
+  "Supermarket": 237,
   "Drugstore": 14,
-  "Railway station": 9,
+  "Railway station": 7,
   "DIY store": 4
  },
  "amazon_host_chains": {
-  "No mapped host": 565,
+  "No mapped host": 566,
   "Shell": 348,
   "Other fuel station": 224,
-  "Other supermarket": 147,
+  "Other supermarket": 148,
   "TotalEnergies": 49,
   "Esso": 40,
   "Aral": 21,
   "Netto (Dansk)": 20
  },
- "top2000_people_added": 12709865,
+ "top2000_people_added": 12698124,
  "top2000_category_mix": {
-  "Supermarket": 1473,
-  "Fuel station": 224,
-  "Drugstore": 199,
-  "Railway station": 80,
+  "Supermarket": 1509,
+  "Fuel station": 226,
+  "Drugstore": 209,
+  "Railway station": 32,
   "DIY store": 24
  },
- "top2000_share_hosting_dhl_group": 14.0,
+ "top2000_share_hosting_dhl_group": 13.9,
+ "top2000_share_in_chains_100plus": 65.9,
+ "median_people_per_machine": {
+  "amazon": 2491,
+  "dhl_group": 2227
+ },
+ "amazon_plus_mapped_myflexbox_500": 6.3,
+ "shortlist_sizes": {
+  "Hamburg": 50,
+  "München": 50
+ },
  "cities": {
   "Hamburg": {
    "ags": "02000",
@@ -120,8 +130,8 @@
    "dhl_500": 60.9,
    "dhl_1000": 91.7,
    "gap_500": 51.5,
-   "new_sites_top2000": 110,
-   "new_people_top2000": 747248,
+   "new_sites_top2000": 109,
+   "new_people_top2000": 741928,
    "best_chain": "Other supermarket"
   },
   "München": {
@@ -136,8 +146,8 @@
    "dhl_500": 52.6,
    "dhl_1000": 92.2,
    "gap_500": 44.8,
-   "new_sites_top2000": 116,
-   "new_people_top2000": 883668,
+   "new_sites_top2000": 114,
+   "new_people_top2000": 871966,
    "best_chain": "Edeka"
   },
   "Düsseldorf": {
@@ -153,7 +163,7 @@
    "dhl_1000": 82.2,
    "gap_500": 38.1,
    "new_sites_top2000": 41,
-   "new_people_top2000": 309607,
+   "new_people_top2000": 309139,
    "best_chain": "Other supermarket"
   },
   "Berlin": {
@@ -168,8 +178,8 @@
    "dhl_500": 67.6,
    "dhl_1000": 94.1,
    "gap_500": 37.9,
-   "new_sites_top2000": 173,
-   "new_people_top2000": 1390260,
+   "new_sites_top2000": 172,
+   "new_people_top2000": 1387333,
    "best_chain": "Other supermarket"
   }
  }

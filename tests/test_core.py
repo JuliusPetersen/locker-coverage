@@ -61,6 +61,8 @@ def test_host_chain(tags, cat, chain):
 
 
 def test_not_a_host():
+    assert host_category({"railway": "station", "station": "subway"}) is None
+    assert host_category({"railway": "station", "subway": "yes"}) is None
     assert host_category({"shop": "bakery"}) is None
     assert host_category({}) is None
 

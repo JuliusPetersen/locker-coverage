@@ -29,6 +29,9 @@ def test_headline_numbers_match_summary():
         str(s["top2000_category_mix"]["Drugstore"]), str(s["top2000_category_mix"]["Fuel station"]),
         str(s["amazon_hosts"]["Fuel station"]), str(s["amazon_host_chains"]["Shell"]),
         f"{round(curve[500]['people_added'] / 1e6, 1)} million",
+        f"{round(s['top2000_share_in_chains_100plus'])}% belong", f"{s['amazon_plus_mapped_myflexbox_500']}% of residents",
+        _fmt(s["median_people_per_machine"]["amazon"]), _fmt(s["median_people_per_machine"]["dhl_group"]),
+        str(s["amazon_hosts"]["No mapped host"]) + " more have no host",
     ]
     missing = [e for e in expected if e not in page]
     assert not missing, missing

@@ -10,6 +10,11 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 from openpyxl.workbook.properties import CalcProperties
+from openpyxl.workbook.defined_name import DefinedName
+from openpyxl.worksheet.datavalidation import DataValidation
+
+CATEGORY = {"supermarket": "Supermarket", "chemist": "Drugstore", "doityourself": "DIY store",
+            "fuel": "Fuel station", "station": "Railway station"}
 
 HEAD = Font(bold=True)
 INPUT = PatternFill("solid", fgColor="FFF2CC")
@@ -28,7 +33,7 @@ def _table(ws, name, header, rows, widths=None):
         ws.column_dimensions[get_column_letter(i)].width = w
 
 
-def write_workbook(path, summary, districts, chains, picked):
+def write_workbook(path, summary, districts, chains, picked, shortlists=None):
     path = pathlib.Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     wb = Workbook()
@@ -54,7 +59,8 @@ def write_workbook(path, summary, districts, chains, picked):
         ("No demand, utilisation, capacity or cost data. A host chain's willingness and contract terms decide more than geography.", False),
         ("", False),
         ("Sheets", True),
-        ("Districts: all 400 districts. Chains: host chains with 100+ candidate sites. Top sites: ranked list. Scenario: change the yellow cells.", False),
+        ("Scenario: change the yellow cells. Districts: all 401 districts. Chains: host chains with 100+ candidate sites. Top sites: ranked list with addresses. Hamburg and München: the 50 best sites in each city.", False),
+        ("U-Bahn, tram and light-rail stops are excluded as hosts because city transit operators run them.", False),
         ("", False),
         ("Sources and licences", True),
         ("Population: Zensus 2022, Statistisches Bundesamt (Destatis), dl-de/by-2-0.", False),
@@ -70,13 +76,13 @@ def write_workbook(path, summary, districts, chains, picked):
     wd = wb.create_sheet("Districts")
     header = ["AGS", "District", "Type", "Residents", "Amazon lockers (OSM)", "DHL Group machines (OSM)",
               "Amazon reach 500 m %", "Amazon reach 1 km %", "DHL Group reach 500 m %", "DHL Group reach 1 km %",
-              "Gap 500 m (pp)", "Sites among top 2,000", "Residents added by those sites", "Most frequent chain among them"]
+              "Gap 500 m (pp)", "Sites among top 2,000", "Residents added by those sites", "Most frequent chain among them", "Label"]
     rows = []
     for i, d in enumerate(districts, 2):
         rows.append([d["ags"], d["name"], d["type"], d["pop"], d["amazon_lockers"], d["dhl_group_machines"],
                      d["amazon_500"], d["amazon_1000"], d["dhl_500"], d["dhl_1000"], f"=I{i}-G{i}",
-                     d["new_sites_top2000"], d["new_people_top2000"], d["best_chain"]])
-    _table(wd, "Districts", header, rows, [8, 28, 18, 12, 12, 14, 12, 12, 12, 12, 11, 12, 14, 24])
+                     d["new_sites_top2000"], d["new_people_top2000"], d["best_chain"], f'{d["name"]} ({d["type"]})'])
+    _table(wd, "Districts", header, rows, [8, 28, 18, 12, 12, 14, 12, 12, 12, 12, 11, 12, 14, 24, 34])
 
     wc = wb.create_sheet("Chains")
     header = ["Chain", "Category", "Candidate sites", "Residents added if every site gets a locker",
@@ -90,15 +96,14 @@ def write_workbook(path, summary, districts, chains, picked):
     wt = wb.create_sheet("Top sites")
     header = ["Rank", "Chain", "Category", "Name in OSM", "Latitude", "Longitude", "AGS", "District",
               "Already hosts a DHL Group machine", "Residents added", "Cumulative residents added",
-              "Amazon reach 500 m after this site %"]
-    base_people = summary["amazon_people_500"]
+              "Amazon reach 500 m after this site %", "Address in OSM"]
     rows = []
     for i, (_, p) in enumerate(picked.iterrows(), 2):
-        rows.append([int(p["rank"]), p.chain, p.category, p["name"], round(p.lat, 5), round(p.lon, 5), p.ags,
+        rows.append([int(p["rank"]), p.chain, CATEGORY.get(p.category, p.category), p["name"], round(p.lat, 5), round(p.lon, 5), p.ags,
                      f"=IFERROR(INDEX(Districts[District],MATCH(G{i},Districts[AGS],0)),\"\")",
                      "yes" if p.has_dhl_group else "no", int(p.people_added),
-                     f"=SUM($J$2:J{i})", f"=ROUND(100*({base_people:.0f}+K{i})/{summary['people']},2)"])
-    _table(wt, "TopSites", header, rows, [7, 22, 13, 30, 10, 10, 8, 24, 12, 12, 14, 14])
+                     f"=SUM($J$2:J{i})", f"=ROUND(100*(AmazonResidentsToday+K{i})/TotalResidents,2)", p.address])
+    _table(wt, "TopSites", header, rows, [7, 22, 13, 30, 10, 10, 8, 24, 12, 12, 14, 14, 40])
 
     sc = wb.create_sheet("Scenario")
     sc.column_dimensions["A"].width = 58
@@ -109,7 +114,7 @@ def write_workbook(path, summary, districts, chains, picked):
         ("Residents added", "=SUMIFS(TopSites[Residents added],TopSites[Rank],\"<=\"&B1)", False),
         ("Amazon reach 500 m today %", summary["curve"][0]["pct"], False),
         ("Amazon reach 500 m after these lockers %",
-         f"=ROUND(100*({summary['amazon_people_500']}+B2)/{summary['people']},1)", False),
+         "=ROUND(100*(AmazonResidentsToday+B2)/TotalResidents,1)", False),
         ("DHL Group reach 500 m today (lower bound) %", summary["coverage"]["dhl_group_500"], False),
         ("", None, False),
         ("Only one chain: name (see Chains sheet)", chains[0]["chain"] if chains else "", True),
@@ -118,10 +123,10 @@ def write_workbook(path, summary, districts, chains, picked):
         ("Its best 200 sites on their own add (from Chains)",
          "=IFERROR(INDEX(Chains[Residents added by its best 200 sites],MATCH(B7,Chains[Chain],0)),\"not in list\")", False),
         ("", None, False),
-        ("Look up a district by name (e.g. Hamburg, München)", "Hamburg", True),
-        ("Amazon reach 500 m %", "=IFERROR(INDEX(Districts[Amazon reach 500 m %],MATCH(B12,Districts[District],0)),\"not found\")", False),
-        ("DHL Group reach 500 m %", "=IFERROR(INDEX(Districts[DHL Group reach 500 m %],MATCH(B12,Districts[District],0)),\"not found\")", False),
-        ("Sites among top 2,000 in this district", "=IFERROR(INDEX(Districts[Sites among top 2,000],MATCH(B12,Districts[District],0)),\"not found\")", False),
+        ("Look up a district (pick from the list)", "Hamburg (Kreisfreie Stadt)", True),
+        ("Amazon reach 500 m %", "=IFERROR(INDEX(Districts[Amazon reach 500 m %],MATCH(B12,Districts[Label],0)),\"not found\")", False),
+        ("DHL Group reach 500 m %", "=IFERROR(INDEX(Districts[DHL Group reach 500 m %],MATCH(B12,Districts[Label],0)),\"not found\")", False),
+        ("Sites among top 2,000 in this district", "=IFERROR(INDEX(Districts[Sites among top 2,000],MATCH(B12,Districts[Label],0)),\"not found\")", False),
     ]
     for r, (label, value, is_input) in enumerate(cells, 1):
         sc.cell(r, 1, label)
@@ -132,5 +137,27 @@ def write_workbook(path, summary, districts, chains, picked):
                 c.fill = INPUT
                 c.font = HEAD
     sc.cell(17, 1, "Yellow cells are inputs. Everything else is a formula over the other sheets.").font = Font(italic=True)
-    wb.move_sheet("Scenario", offset=-3)
+    # named inputs instead of constants inside formulas
+    for name, value in (("TotalResidents", summary["people"]), ("AmazonResidentsToday", summary["amazon_people_500"])):
+        r = sc.max_row + 2
+        sc.cell(r, 1, name)
+        sc.cell(r, 2, value)
+        wb.defined_names[name] = DefinedName(name, attr_text=f"Scenario!$B${r}")
+    n_dv = DataValidation(type="whole", operator="between", formula1="0", formula2=str(n), allow_blank=False,
+                          error=f"Enter a number from 0 to {n}.", errorTitle="Number of lockers")
+    chain_dv = DataValidation(type="list", formula1=f"=Chains!$A$2:$A${len(chains) + 1}", allow_blank=False)
+    dist_dv = DataValidation(type="list", formula1=f"=Districts!$O$2:$O${len(districts) + 1}", allow_blank=False)
+    for dv, cell in ((n_dv, "B1"), (chain_dv, "B7"), (dist_dv, "B12")):
+        sc.add_data_validation(dv)
+        dv.add(cell)
+    for city, df in (shortlists or {}).items():
+        ws_c = wb.create_sheet(city)
+        header = ["Rank in Germany", "Chain", "Category", "Name in OSM", "Address in OSM", "Opening hours in OSM",
+                  "Already hosts a DHL Group machine", "Residents added", "Latitude", "Longitude"]
+        rows = [[int(r["rank"]), r.chain, CATEGORY.get(r.category, r.category), r["name"], r.address, r.opening_hours,
+                 "yes" if r.has_dhl_group else "no", int(r.people_added), round(r.lat, 5), round(r.lon, 5)]
+                for _, r in df.iterrows()]
+        _table(ws_c, "Top" + "".join(ch for ch in city if ch.isascii() and ch.isalpha()), header, rows,
+               [10, 22, 13, 28, 36, 22, 14, 12, 10, 10])
+    wb.move_sheet("Scenario", offset=1 - wb.sheetnames.index("Scenario"))
     wb.save(path)

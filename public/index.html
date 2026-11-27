@@ -127,7 +127,7 @@ details[open] summary { margin-bottom: 0.6rem; }
   By <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon. Independent work, not affiliated with or endorsed by Amazon or DHL.</p>
 </header>
 
-<p class="lead">In July 2026 Amazon started rolling out delivery to all of myflexbox's roughly 2,000 open lockers in Germany, which more than doubles the 24/7 pickup points it can offer. On 1 October DHL Group bought myflexbox. I wanted to know how far Amazon's own lockers reach without it, and where new ones would help most.</p>
+<p class="lead">In July 2026 Amazon started rolling out delivery to all of myflexbox's roughly 2,000 open lockers in Germany, which would more than double the 24/7 pickup points it can offer once the rollout reaches every station. On 1 October DHL Group bought myflexbox. I wanted to know how far Amazon's own lockers reach without it, and where new ones would help most.</p>
 
 <div class="maps wide" role="group" aria-label="Two maps of Germany">
   <figure>
@@ -143,31 +143,32 @@ details[open] summary { margin-bottom: 0.6rem; }
 </div>
 <p class="mapnote wide">Grey shows where people live. Distances are straight-line from each 100 m census cell, drawn as 1 km pixels. DHL Group means Packstation, Poststation, DeinFach and myflexbox. OpenStreetMap holds about two thirds of DHL's roughly 19,000 machines, so the real gap is larger.</p>
 
-<h2>DHL Group now owns about 57% of the 24/7 lockers Amazon customers can use</h2>
-<p>Amazon runs about 1,500 lockers of its own in Germany. OpenStreetMap lists 1,513, close to the 1,486 an independent locker directory publishes. With myflexbox's roughly 2,000 German stations, about 57% of the 24/7 lockers an Amazon customer can choose now belong to DHL Group, which also carries more than 40% of German parcels.</p>
+<h2>Once myflexbox is fully live, about 57% of Amazon's 24/7 lockers will belong to DHL Group</h2>
+<p>Amazon runs about 1,500 lockers of its own in Germany. OpenStreetMap lists 1,513, close to the 1,486 an independent locker directory publishes. Once all of myflexbox's roughly 2,000 German stations are live for Amazon, about 57% of the 24/7 lockers an Amazon customer can choose will belong to DHL Group, which also carries more than 40% of German parcels. How many are live today is not public. Counting only the myflexbox stations already in the map, Amazon's own lockers plus myflexbox reach 6.3% of residents within 500 m.</p>
 <p>DHL and myflexbox both say the open model stays. The machines still accept Amazon, GLS, DPD, UPS and FedEx. But DHL now decides where new machines go and on what terms. It plans about 25,000 open myflexbox machines in Germany by 2030 and counts them as part of its own network. Amazon's growth in 24/7 pickup would run through a competitor's machines unless it adds its own or uses another open network. The GLS and DPD network inboxx plans up to 6,000 lockers by the end of 2027.</p>
 
 <div class="kpis" aria-label="Key figures">
   <div><b>14.3%</b><span>within 1 km of an Amazon-owned locker</span></div>
   <div><b>54.3%</b><span>within 1 km of a DHL Group machine</span></div>
-  <div><b>45%</b><span>of Amazon's own lockers stand at fuel stations</span></div>
+  <div><b>45%</b><span>of Amazon's own lockers stand at fuel stations, 72% of those with a mapped host</span></div>
   <div><b>96</b><span>of 401 districts have no Amazon-owned locker mapped, home to 11.2 million people</span></div>
 </div>
 
 <h2>2,000 new lockers, mostly at supermarkets, would lift Amazon's reach to 20.6%</h2>
-<p>I took every supermarket, drugstore, DIY store, fuel station and railway station in OpenStreetMap, 65,872 sites without an Amazon locker, and ranked them. Each step picks the site that brings the most people within 500 m who aren't already covered. This is the classic maximal covering problem, solved greedily.</p>
+<p>I took every supermarket, drugstore, DIY store, fuel station and railway station in OpenStreetMap, 65,121 sites without an Amazon locker, and ranked them. U-Bahn and tram stops are left out because transit operators, not retail partners, run them. Each step picks the site that brings the most people within 500 m who aren't already covered. This is the classic maximal covering problem, solved greedily.</p>
 
 <div class="chart" id="curve" aria-describedby="curve-cap"></div>
 <figcaption class="under" id="curve-cap">Share of residents within 500 m of an Amazon-owned locker, by number of new lockers placed in rank order. The dashed line is DHL Group's mapped reach today. Hover or tap the line for values.</figcaption>
 
 <p>The first 500 sites would add 4.9 million people. With 2,000 new lockers, about the size of myflexbox's German network, Amazon's own reach would rise from 5.2% to 20.6%. That is still below the 28.9% DHL Group reaches today.</p>
-<p>Of the best 2,000 sites, 1,473 are supermarkets and 199 are drugstores. Only 224 are fuel stations. Today it is the other way round. 685 of Amazon's 1,513 lockers stand at fuel stations, 348 of them at Shell. A fuel station is easy to reach by car, so the fuel-station focus may be a deliberate choice for drive-by pickup. If the goal is the 24/7 pickup in the neighbourhood that Amazon named when it announced myflexbox, supermarkets and drugstores reach more residents per locker.</p>
+<p>Of the best 2,000 sites, 1,509 are supermarkets and 209 are drugstores. Only 226 are fuel stations. 66% belong to a chain with at least 100 sites, so a handful of partner deals could cover most of them. The rest are independent shops. Today it is the other way round. 685 of Amazon's 1,513 lockers stand at fuel stations, 348 of them at Shell. 566 more have no host in the map. There are good reasons for fuel stations. Many open late and on Sundays, they have staff and power on site, and one deal with Shell covers hundreds of sites. But a locker outside a supermarket can stay open after the store closes, which is how DHL runs its 24/7 Packstations. DHL Group machines stand at 40% of Lidl stores. If the goal is the 24/7 pickup in the neighbourhood that Amazon named when it announced myflexbox, supermarkets and drugstores reach more residents per locker.</p>
+<p>Amazon's lockers are not badly placed. The median Amazon locker has 2,491 residents within 500 m, the median DHL Group machine 2,227. The gap is about how many machines there are, so the question is where the next ones go.</p>
 
 <h2>Rewe, Edeka, dm, Penny and Rossmann add the most people per locker</h2>
 <p>Lockers go where a host partner agrees to take one. So I ran the same ranking inside each chain: if Amazon put lockers at a chain's best 200 stores, how many people would come within 500 m?</p>
 <div class="chart" id="chains" aria-describedby="chains-cap"></div>
 <details class="sans"><summary>Show the chain numbers as a table</summary><div class="scroll"><table id="chain-table"><thead><tr><th>Chain</th><th class="n">Candidate sites</th><th class="n">New people per locker, best 200</th><th class="n">Already host a DHL Group machine</th></tr></thead><tbody></tbody></table></div></details>
-<figcaption class="under" id="chains-cap">New residents within 500 m per locker, averaged over each chain's best 200 sites. The number at the end of each bar is the share of the chain's stores that already host a DHL Group machine within 50 m.</figcaption>
+<figcaption class="under" id="chains-cap">New residents within 500 m per locker, averaged over each chain's best 200 sites. The right column is the share of the chain's stores that already host a DHL Group machine within 50 m.</figcaption>
 <p>Rewe, Edeka, dm, Penny and Rossmann lead with about 9,000 to 10,000 new people per locker. The share of stores that already host a DHL machine matters for the partner talk. 40% of Lidl stores and 44% of Aldi Süd stores already have a DHL Group machine at the door, against 8% at dm, 6% at Rossmann and 2% at Norma. A store that already hosts a DHL machine may have no space left or an exclusive deal. I can't see contracts, so this is a hypothesis. The share still suggests where a first conversation is likely to be easier. dm and Rossmann combine high reach with almost no DHL machines on site.</p>
 
 <h2>Amazon trails DHL by 45 to 52 points in Hamburg and Munich</h2>
@@ -201,26 +202,27 @@ details[open] summary { margin-bottom: 0.6rem; }
 <h3>How a pilot could test the host finding</h3>
 <p>Hypothesis: in the same city, a new locker at a supermarket or drugstore gets more pickups per week than a new locker at a fuel station, because more people live within walking distance.</p>
 <ul>
-  <li>Pilot: 20 new lockers in one city, 10 at the top-ranked supermarket or drugstore sites and 10 at the top-ranked fuel stations, opened in the same month.</li>
-  <li>Primary metric: pickups per locker per week after eight weeks.</li>
+  <li>Pilot: 20 new lockers in one city, 10 at top-ranked supermarket or drugstore sites and 10 at fuel stations, paired so each pair has a similar number of residents within 500 m, opened in the same month.</li>
+  <li>Primary metric: compartment utilisation per locker per week after eight weeks. Pickups alone hit the capacity ceiling.</li>
   <li>Guardrails: share of parcels redirected because the locker was full, and pickup time after delivery.</li>
   <li>Success: the supermarket and drugstore group gets at least 20% more pickups per locker with no higher redirect rate. Below that, fuel stations stay a fine default and the ranking needs demand data before it guides site deals.</li>
 </ul>
-<p>The 20% threshold is my assumption. The team would set it from what a locker costs and how much a locker pickup saves against a home delivery, which I don't know.</p>
+<p>Ten pairs can only show a large difference, so this is a first read before a wider rollout. The 20% threshold is my assumption. The team would set it from what a locker costs and how much a locker pickup saves against a home delivery, which I don't know.</p>
 
 <h2>Download the workbook with all 401 districts</h2>
-<p>The workbook has all 401 districts, the chain ranking, the ranked list of 3,000 sites and a scenario sheet. Change the number of lockers or the chain in the yellow cells and the totals update through SUMIFS and INDEX/MATCH.</p>
+<p>The workbook has all 401 districts, the chain ranking, the ranked list of 3,000 sites with addresses, a top-50 shortlist each for Hamburg and Munich, and a scenario sheet. Pick the number of lockers, a chain or a district in the yellow cells and the totals update through SUMIFS and INDEX/MATCH.</p>
 <p><a class="dl" href="downloads/amazon-24-7-pickup-reach-germany.xlsx" download>Download the Excel workbook</a><a class="dl" href="https://github.com/JuliusPetersen/locker-coverage">Source on GitHub</a></p>
 
 <h2>Method, limits and what I haven't validated</h2>
 <details>
   <summary>How it is calculated</summary>
-  <p>Residents come from the Zensus 2022 grid, 82.6 million people in 3.09 million inhabited 100 m cells. A cell counts as covered when its centre is within 500 m, straight line, of a machine. Lockers and host sites come from an OpenStreetMap export of 26 November 2026, classified by brand and operator tags. A host within 50 m of a machine counts as already hosting it. Districts are the 401 units in the BKG VG250 data of 1 January 2026. The site ranking is a lazy greedy maximal covering search, which is guaranteed to reach at least 63% of the best possible coverage.</p>
+  <p>Residents come from the Zensus 2022 grid, 82.6 million people in 3.09 million inhabited 100 m cells. A cell counts as covered when its centre is within 500 m, straight line, of a machine. That is roughly the 5 to 10 minute walk DHL names as its goal for its own network. Lockers and host sites come from an OpenStreetMap export of 26 November 2026, classified by brand and operator tags. A host within 50 m of a machine counts as already hosting it. Districts are the 401 units in the BKG VG250 data of 1 January 2026. The site ranking is a lazy greedy maximal covering search, which is guaranteed to reach at least 63% of the best possible coverage.</p>
 </details>
 <details>
   <summary>Limits</summary>
   <ul>
     <li>OpenStreetMap is close to complete for Amazon lockers but holds only about two thirds of DHL machines and about 378 of roughly 2,000 myflexbox stations. The myflexbox share above uses published counts, not the map. I didn't use myflexbox's own map data because I found no terms that allow reuse.</li>
+    <li>Capacity limits reach in practice. Paketda reports that Amazon hides full lockers at checkout, so a locker in range is not always one a customer can choose.</li>
     <li>Amazon also runs tens of thousands of staffed Counter pickup points. They have opening hours. This memo is only about 24/7 lockers.</li>
     <li>No data on locker capacity, utilisation, cost or contracts. Geography is the easy part of a placement decision.</li>
     <li>Residents are not customers. Areas with many online shoppers per person would rank higher with real demand data.</li>
@@ -250,6 +252,7 @@ details[open] summary { margin-bottom: 0.6rem; }
     <li>IPC on inboxx, 17 March 2026: <a href="https://www.ipc.be/api/sitecore/pdf/ExportToPdf?id=%7B4224756B-3453-465E-90D4-CA9D814B6774%7D">ipc.be</a></li>
     <li>Market shares as cited from the Bundesnetzagentur: <a href="https://quivo.co/paketdienste-in-deutschland-umfassender-leitfaden/">quivo.co</a></li>
     <li>Amazon Locker count, 1,486: <a href="https://www.automatenwegweiser.de/automaten/amazon-paketstation-app">automatenwegweiser.de</a></li>
+    <li>DHL Packstation, advertised as open 24/7: <a href="https://www.dhl.de/de/privatkunden/pakete-empfangen/an-einem-abholort-empfangen/packstation.html">dhl.de</a></li>
     <li>Population: Zensus 2022, Destatis, <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. Districts: © <a href="https://www.bkg.bund.de">BKG</a> 2026, dl-de/by-2-0. Lockers and sites: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</li>
   </ul>
 </details>
@@ -285,7 +288,7 @@ details[open] summary { margin-bottom: 0.6rem; }
 
   function curveChart(s) {
     var host = document.getElementById("curve");
-    var W = 680, H = 300, m = { l: 44, r: 92, t: 14, b: 40 };
+    var W = Math.max(340, Math.min(680, host.clientWidth || 680)), H = W < 500 ? 260 : 300, m = { l: 40, r: 92, t: 14, b: 40 };
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Line chart: Amazon-owned reach rises from 5.2% with no new lockers to 25.1% with 3,000. DHL Group reach is 28.9%." }, host);
     var pts = s.curve, xMax = 3000, yMax = 35;
     var X = function (v) { return m.l + v / xMax * (W - m.l - m.r); };
@@ -332,10 +335,12 @@ details[open] summary { margin-bottom: 0.6rem; }
   function chainChart(chains) {
     var host = document.getElementById("chains");
     var rows = chains.slice(0, 12);
-    var W = 680, rowH = 28, m = { l: 168, r: 60, t: 6, b: 26 }, H = m.t + m.b + rows.length * rowH;
+    var W = Math.max(340, Math.min(680, host.clientWidth || 680)), rowH = 28, m = { l: 150, r: 74, t: 24, b: 26 }, H = m.t + m.b + rows.length * rowH;
     var max = 11000;
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Bar chart of new residents per locker for the twelve best host chains, Rewe highest at about 10,200." }, host);
     var X = function (v) { return m.l + v / max * (W - m.l - m.r); };
+    el("text", { x: m.l, y: 14 }, svg).textContent = "People per locker";
+    el("text", { x: W - 4, y: 14, "text-anchor": "end" }, svg).textContent = "DHL on site";
     [0, 5000, 10000].forEach(function (v) {
       el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: "var(--rule)" }, svg);
       el("text", { x: X(v), y: H - 6, "text-anchor": "middle" }, svg).textContent = fmt.format(v);
@@ -345,7 +350,7 @@ details[open] summary { margin-bottom: 0.6rem; }
       el("text", { x: m.l - 10, y: y + rowH / 2 + 4, "text-anchor": "end" }, svg).textContent = c.chain;
       var w = X(c.people_per_site_best_200) - m.l;
       var bar = el("path", { d: "M" + m.l + " " + (y + 6) + " h" + (w - 4) + " a4 4 0 0 1 4 4 v" + (rowH - 20) + " a4 4 0 0 1 -4 4 h" + (-(w - 4)) + " z", fill: "var(--amazon)" }, svg);
-      el("text", { x: m.l + w + 6, y: y + rowH / 2 + 4 }, svg).textContent = Math.round(c.share_hosting_dhl_group) + "%";
+      el("text", { x: W - 4, y: y + rowH / 2 + 4, "text-anchor": "end" }, svg).textContent = Math.round(c.share_hosting_dhl_group) + "%";
       var hit = el("rect", { x: 0, y: y, width: W, height: rowH, fill: "transparent" }, svg);
       function on(ev) {
         var r = svg.getBoundingClientRect();

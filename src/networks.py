@@ -90,6 +90,9 @@ def host_category(tags):
     if tags.get("amenity") == "fuel":
         return "fuel"
     if tags.get("railway") == "station":
+        # U-Bahn, tram and light-rail stops are run by city transit operators, not retail hosts
+        if tags.get("station") in ("subway", "light_rail", "tram", "monorail") or tags.get("subway") == "yes":
+            return None
         return "station"
     return None
 
